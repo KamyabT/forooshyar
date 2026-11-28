@@ -16,7 +16,7 @@ const col = {
   price: "15%",
   quantity: "10%",
   description: "25%",
-  product: "25%",
+  productName: "25%",
 };
 
 const styles = StyleSheet.create({
@@ -238,11 +238,12 @@ const styles = StyleSheet.create({
 
 interface InvoiceDocumentProps {
   data: {
-    billNumber: string;
+    invoiceNumber: string;
     invoiceCreationDate: string;
     invoicePaymentDate: string;
     address: string;
-    name: string;
+    customerName: string;
+    customerLastName: string;
     phone: string;
     items: InvoiceItemType[];
   };
@@ -266,7 +267,11 @@ const InvoiceDocument = ({ data }: InvoiceDocumentProps) => {
             <View style={styles.customerInfoBoxItemsCotainer}>
               <View style={styles.customerInfoBoxItem}>
                 <Text>نام مشتری</Text>
-                <Text>{data.name}</Text>
+                <Text>{data.customerName}</Text>
+              </View>
+              <View style={styles.customerInfoBoxItem}>
+                <Text>نام خانوادگی مشتری</Text>
+                <Text>{data.customerLastName}</Text>
               </View>
               <View style={styles.customerInfoBoxItem}>
                 <Text>شماره تماس</Text>
@@ -289,7 +294,7 @@ const InvoiceDocument = ({ data }: InvoiceDocumentProps) => {
                   <Text>i</Text>
                   <Text>شماره فاکتور</Text>
                 </View>
-                <Text>{data.billNumber}</Text>
+                <Text>{data.invoiceNumber}</Text>
               </View>
               <View style={styles.invoiceInfoBoxItem}>
                 <View style={styles.invoiceInfoBoxInnerView}>
@@ -311,7 +316,7 @@ const InvoiceDocument = ({ data }: InvoiceDocumentProps) => {
 
         <View style={styles.itemsListSection}>
           <View style={styles.itemsListHeader}>
-            <View style={[styles.innerItemsListHeader, { width: col.product }]}>
+            <View style={[styles.innerItemsListHeader, { width: col.productName }]}>
               <Text>نام محصول</Text>
             </View>
             <View style={[styles.innerItemsListHeader, { width: col.description }]}>
@@ -355,8 +360,8 @@ const InvoiceDocument = ({ data }: InvoiceDocumentProps) => {
                 >
                   <Text>{item.productDescription}</Text>
                 </View>
-                <View style={[styles.innerItem, { width: col.product }]}>
-                  <Text>{item.product}</Text>
+                <View style={[styles.innerItem, { width: col.productName }]}>
+                  <Text>{item.productName}</Text>
                 </View>
               </View>
             );
@@ -403,119 +408,3 @@ const InvoiceDocument = ({ data }: InvoiceDocumentProps) => {
 };
 
 export default InvoiceDocument;
-
-// <Document>
-//   <Page size="A4" style={styles.page}>
-//     <View style={styles.header}>
-//       <View>
-//         <Text>Logo</Text>
-//         <Text>فروشگاه کامیاب</Text>
-//         <Text>تهران، ایران</Text>
-//         <Text>09123456789</Text>
-//         <Text>info@example.com</Text>
-//       </View>
-//       <View style={styles.businessInfo}>
-//         <Text style={styles.textSg}>نام و نام خانوادگی : {data.name}</Text>
-//         <Text style={styles.textSg}>تلفن تماس : {data.phone}</Text>
-//         <Text style={styles.textSg}>آدرس : {data.address}</Text>
-//         <Text style={styles.textSg}>
-//           تاریخ صدور فاکتور : {data.invoiceCreationDate}
-//         </Text>
-//         <Text style={styles.textSg}>
-//           تاریخ پرداخت فاکتور : {data.invoicePaymentDate}
-//         </Text>
-//       </View>
-//     </View>
-//     <View style={styles.itemsHeader}>
-//       <View style={{ width: col.total }}>
-//         <Text>جمع کل</Text>
-//       </View>
-//       <View style={{ width: col.discount }}>
-//         <Text>تخفیف</Text>
-//       </View>
-//       <View style={{ width: col.price }}>
-//         <Text>قیمت واحد</Text>
-//       </View>
-//       <View style={{ width: col.quantity }}>
-//         <Text>تعداد</Text>
-//       </View>
-//       <View style={{ width: col.description }}>
-//         <Text>توضیحات محصول</Text>
-//       </View>
-//       <View style={{ width: col.product }}>
-//         <Text>نام محصول</Text>
-//       </View>
-//     </View>
-
-// {data.items.map((item) => {
-//   return (
-//     <View style={styles.items} key={item.id}>
-//       <View style={[styles.innerItem, { width: col.total }]}>
-//         <Text>45000</Text>
-//       </View>
-//       <View style={[styles.innerItem, { width: col.discount }]}>
-//         <Text>{item.discount}</Text>
-//       </View>
-//       <View style={[styles.innerItem, { width: col.price }]}>
-//         <Text>{item.price}</Text>
-//       </View>
-//       <View style={[styles.innerItem, { width: col.quantity }]}>
-//         <Text>{item.quantity}</Text>
-//       </View>
-//       <View
-//         style={[
-//           styles.innerItem,
-//           styles.productDescription,
-//           { width: col.description },
-//         ]}
-//       >
-//         <Text>{item.productDescription}</Text>
-//       </View>
-//       <View style={[styles.innerItem, { width: col.product }]}>
-//         <Text>{item.product}</Text>
-//       </View>
-//     </View>
-//   );
-// })}
-
-//     <View style={styles.totals}>
-//       <View style={styles.signature}>
-//         <Text>محل امضا</Text>
-//       </View>
-//       <View style={styles.calculationBox}>
-//         <View style={styles.calculationSubItems}>
-//           <View>
-//             <Text>10000</Text>
-//           </View>
-//           <View style={styles.testt}>
-//             <Text>جمع کل</Text>
-//           </View>
-//         </View>
-//         <View style={styles.calculationSubItems}>
-//           <View>
-//             <Text>10000</Text>
-//           </View>
-//           <View>
-//             <Text>تخفیف ها</Text>
-//           </View>
-//         </View>
-//         <View style={styles.calculationSubItems}>
-//           <View>
-//             <Text>10000</Text>
-//           </View>
-//           <View>
-//             <Text>مالیات</Text>
-//           </View>
-//         </View>
-//         <View style={styles.calculationSubItems}>
-//           <View>
-//             <Text>10000</Text>
-//           </View>
-//           <View>
-//             <Text>مبلغ قابل پرداخت</Text>
-//           </View>
-//         </View>
-//       </View>
-//     </View>
-//   </Page>
-// </Document>

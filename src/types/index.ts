@@ -2,7 +2,8 @@ import type { LucideIcon } from "lucide-react";
 
 export interface CustomerType {
   id?: string;
-  name: string;
+  customerName: string;
+  customerLastName: string;
   email?: string;
   phone: string;
   address: string;
@@ -13,7 +14,7 @@ export interface CustomerType {
 /************Refactored until top************/
 export interface InvoiceItem {
   id: string;
-  product: string;
+  productName: string;
   quantity: number;
   price: number;
   total: number;
@@ -53,7 +54,7 @@ export type PageHeaderProps = {
 
 export interface InvoiceItemType {
   id: string;
-  product: string;
+  productName: string;
   productDescription: string;
   quantity: number;
   price: number;

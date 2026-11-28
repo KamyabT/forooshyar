@@ -5,12 +5,13 @@ import InvoiceItemsCalculations from "./InvoiceItemsCalculations";
 
 type Invoices = {
   address: string;
-  billNumber: string;
+  invoiceNumber: string;
   id: number;
   invoiceCreationDate: string;
   invoicePaymentDate: string;
   items: object;
-  name: string;
+  customerName: string;
+  customerLastName: string;
   phone: string;
   status: string;
 };

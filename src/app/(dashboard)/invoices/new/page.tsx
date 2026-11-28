@@ -14,28 +14,30 @@ import { pdf } from "@react-pdf/renderer";
 import InvoiceDocument from "@/components/invoice/InvoiceDocument";
 import billNumberGenerator from "../../../../components/invoice/utils/billNumberGenerator";
 
-import { createInvoice } from "@/services/invoices.service";
+import { createInvoice, createItems } from "@/services/invoices.service";
 
 const InvoiceGeneratorPage = () => {
   const [items, setItems] = useState<InvoiceItemType[]>([]);
 
   const [customerInfo, setCustomerInfo] = useState<CustomerType>({
-    name: "",
+    customerName: "",
+    customerLastName: "",
     phone: "",
     address: "",
   });
 
   const [invoiceIdentity, setInvoiceIdentity] = useState({
-    billNumber: billNumberGenerator(),
+    invoiceNumber: billNumberGenerator(),
     invoiceCreationDate: "",
     invoicePaymentDate: "",
+    invoiceStatus: "pending",
   });
 
   function handleClearItems() {
     setItems([
       {
         id: crypto.randomUUID(),
-        product: "",
+        productName: "",
         productDescription: "",
         quantity: 1,
         price: 0,
@@ -43,12 +45,14 @@ const InvoiceGeneratorPage = () => {
       },
     ]);
     setInvoiceIdentity({
-      billNumber: billNumberGenerator(),
+      invoiceNumber: billNumberGenerator(),
       invoiceCreationDate: "",
       invoicePaymentDate: "",
+      invoiceStatus: "pending",
     });
     setCustomerInfo({
-      name: "",
+      customerName: "",
+      customerLastName: "",
       phone: "",
       address: "",
     });
@@ -56,7 +60,8 @@ const InvoiceGeneratorPage = () => {
 
   function customerValidation(): string | null {
     if (
-      customerInfo.name.trim() === "" ||
+      customerInfo.customerName.trim() === "" ||
+      customerInfo.customerLastName.trim() === "" ||
       customerInfo.phone.trim() == "" ||
       customerInfo.address.trim() == ""
     ) {
@@ -68,7 +73,7 @@ const InvoiceGeneratorPage = () => {
 
   function invoiceValidation(): string | null {
     if (
-      invoiceIdentity.billNumber.trim() === "" ||
+      invoiceIdentity.invoiceNumber.trim() === "" ||
       invoiceIdentity.invoiceCreationDate.trim() === "" ||
       invoiceIdentity.invoicePaymentDate.trim() === ""
     ) {
@@ -98,7 +103,7 @@ const InvoiceGeneratorPage = () => {
     if (items.some((item) => item.discount < 0 || item.discount > 100)) {
       return "تخفیف نمیتواند منفی یا بیشتر از 100 درصد باشد";
     }
-    if (items.some((item) => item.product.trim() === "")) {
+    if (items.some((item) => item.productName.trim() === "")) {
       return "لطفا نام محصول را وارد کنید";
     }
     if (items.some((item) => item.price <= 0)) {
@@ -137,12 +142,29 @@ const InvoiceGeneratorPage = () => {
     }
     /*********************/
 
+    const response = await createItems(items);
+    const itemsId = response.data.map((item) => {
+      console.log(item.body.id, 4444);
+
+      return item.body.id;
+    });
+
     const finalData = {
       items: [...items],
       ...customerInfo,
       ...invoiceIdentity,
     };
-    const blob = await pdf(<InvoiceDocument data={finalData} />).toBlob();
+
+        const finalCreationData = {
+      items: [...itemsId],
+      ...customerInfo,
+      ...invoiceIdentity,
+    };
+
+
+    console.log(finalData, 66);
+
+    const blob = await pdf(<InvoiceDocument data={finalData}/>).toBlob();
     const url = URL.createObjectURL(blob);
 
     const a = document.createElement("a");
@@ -152,9 +174,8 @@ const InvoiceGeneratorPage = () => {
 
     URL.revokeObjectURL(url);
 
-    createInvoice();
+    createInvoice(finalCreationData);
   }
-
 
   return (
     <>

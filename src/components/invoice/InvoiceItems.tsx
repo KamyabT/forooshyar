@@ -5,19 +5,14 @@ import type { Dispatch, SetStateAction } from "react";
 import InvoiceItem from "./invoiceItem";
 import { Box } from "lucide-react";
 
-
-
-
 type itemsProps = {
   discount: number;
   id: string;
   price: number;
-  product: string;
+  productName: string;
   productDescription: string;
   quantity: number;
 };
-
-
 
 interface InvoiceItemsProps {
   items: itemsProps[];
@@ -30,7 +25,7 @@ const InvoiceItems = ({ items, setItems }: InvoiceItemsProps) => {
   function handleAddNewItem() {
     const newItem: InvoiceItemType = {
       id: crypto.randomUUID(),
-      product: "",
+      productName: "",
       productDescription: "",
       quantity: 1,
       price: 0,
@@ -58,7 +53,7 @@ const InvoiceItems = ({ items, setItems }: InvoiceItemsProps) => {
         <div className="flex items-center justify-center">تعداد</div>
         <div className="flex items-center justify-center">قیمت واحد</div>
         <div className="flex items-center justify-center">تخفیف(%)</div>
-        <div className="flex items-center justify-center">جمع کل</div>
+        <div className="flex items-center justify-center">جمع کل (تومان)</div>
         <div className="flex items-center justify-center">عملیات</div>
       </div>
 
@@ -66,16 +61,17 @@ const InvoiceItems = ({ items, setItems }: InvoiceItemsProps) => {
         <div className="text-center py-4 text-muted-foreground">
           هیچ آیتمی اضافه نشده است.
         </div>
-      ) : items.map((item) => (
-        <InvoiceItem
-          item={item}
-          setItems={setItems}
-          key={item.id}
-          items={items}
-          onDelete={handleDelete}
-
-        />
-      ))}
+      ) : (
+        items.map((item) => (
+          <InvoiceItem
+            item={item}
+            setItems={setItems}
+            key={item.id}
+            items={items}
+            onDelete={handleDelete}
+          />
+        ))
+      )}
       <div className="flex items-center justify-end mt-4">
         <button
           className="bg-primary-hover px-3 py-2 rounded-lg cursor-pointer hover:drop-shadow-md transition-all duration-200 focus:outline-none"

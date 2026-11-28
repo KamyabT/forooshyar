@@ -8,7 +8,7 @@ export default function billNumberGenerator() {
   const minutes = today.getMinutes();
   const seconds = today.getSeconds();
 
-  const billNumber = `FYB-${year}${month}${day}-${hour}${minutes}`;
-  console.log(billNumber);
-  return billNumber;
+  const invoiceNumber = `FYB-${year}${month}${day}-${hour}${minutes}${seconds}`;
+
+  return invoiceNumber;
 }

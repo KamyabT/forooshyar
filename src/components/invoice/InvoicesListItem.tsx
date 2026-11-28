@@ -3,10 +3,11 @@ import { Download } from "lucide-react";
 
 type Invoice = {
   id: number;
-  billNumber: string;
+  invoiceNumber: string;
   invoiceCreationDate: string;
   invoicePaymentDate: string;
-  name: string;
+  customerName: string;
+  customerLastName: string;
   price: number;
   paymentStatus: string;
   status: "paid" | "pending" | "rejected" | "canceled";
@@ -30,15 +31,16 @@ const statusLabels = {
 };
 
 export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
+  console.log(invoice, 55555);
 
   const items = invoice.expand.items;
 
-  const billTotalAmount = items.reduce(
+  const billTotalAmount = items?.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0,
   );
 
-  const billTotalDiscount = items.reduce(
+  const billTotalDiscount = items?.reduce(
     (acc, item) => acc + item.price * item.quantity * (item.discount / 100),
     0,
   );

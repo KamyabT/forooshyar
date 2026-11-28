@@ -14,18 +14,26 @@ export function getInvoice(invoiceId) {
 
 export function createInvoice(invoice) {
   return api.post(`/invoices/records`, {
+    ...invoice,
+  });
+}
+
+export function createItems(items) {
+  const requests = items.map((item) => ({
+    method: "POST",
+    url: "/api/collections/invoice_items/records",
     body: {
-      id: "",
-      invoiceNumber: "",
-      customerName: "",
-      customerLastName: "",
-      invoiceStatus: "",
-      invoiceCreationDate: "",
-      invoicePaymentDate: "",
-      phone: "",
-      address: "",
-      user: "",
-      items: "",
+      productName: item.productName,
+      productDescription: item.productDescription,
+      quantity: item.quantity,
+      price: item.price,
+      discount: item.discount
     },
+  }));
+
+  console.log(requests , "batch reqs")
+
+  return api.post("http://127.0.0.1:8090/api/batch", {
+    requests,
   });
 }

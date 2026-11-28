@@ -25,19 +25,19 @@ const Calculation = ({ items }) => {
       <div>
         <div className="flex justify-between border-b-1 border-solid border-gray-100 p-2">
           <p className="font-medium">جمع مبلغ</p>
-          <p>{invoiceTotal} تومان</p>
+          <p>{(invoiceTotal).toLocaleString("fa-IR")} تومان</p>
         </div>
         <div className="flex justify-between border-b-1 border-solid border-gray-100 p-2">
           <p className="font-medium">مجموع تخفیف</p>
-          <p>{invoiceDiscount > invoiceTotal ? invoiceTotal : invoiceDiscount} تومان</p>
+          <p>{(invoiceDiscount > invoiceTotal ? invoiceTotal : invoiceDiscount).toLocaleString("fa-IR")} تومان</p>
         </div>
-        <div className="flex justify-between border-b-1 border-solid border-gray-100 p-2">
+        {/* <div className="flex justify-between border-b-1 border-solid border-gray-100 p-2">
           <p className="font-medium">مالیات (%)</p>
           <p>0 تومان</p>
-        </div>
+        </div> */}
         <div className="flex justify-between bg-primary-hover border-b-1 border-solid border-gray-100 p-2">
           <p className="text-primary font-extrabold text-[18px]">مبلغ نهایی</p>
-          <p className="text-primary font-extrabold text-[18px]">{invoiceDiscount > invoiceTotal ? 0 : invoiceFinalTotal} تومان</p>
+          <p className="text-primary font-extrabold text-[18px]">{(invoiceDiscount > invoiceTotal ? 0 : invoiceFinalTotal).toLocaleString("fa-IR")} تومان</p>
         </div>
       </div>
     </div>

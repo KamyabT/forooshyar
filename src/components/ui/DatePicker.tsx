@@ -12,11 +12,7 @@ interface DatePickerProps {
   inputClass?: string;
 }
 
-export default function DatePicker({
-  value,
-  onChange,
-  inputClass,
-}: DatePickerProps) {
+export default function DatePicker({ value, onChange, inputClass }: DatePickerProps) {
   const dateValue = value
     ? new DateObject({
         date: value,
@@ -25,12 +21,15 @@ export default function DatePicker({
     : "";
 
   return (
+
     <ReactDatePicker
       calendar={persian}
       locale={persian_fa}
       value={dateValue}
       onChange={onChange}
       inputClass={inputClass}
+      containerStyle={{ width: "100%" }}
+      style={{ width: "100%", boxSizing: "border-box" }}
       format="YYYY/MM/DD"
     />
   );

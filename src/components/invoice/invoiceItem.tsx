@@ -9,7 +9,7 @@ type itemsProps = {
   discount: number;
   id: string;
   price: number;
-  product: string;
+  productName: string;
   productDescription: string;
   quantity: number;
 };
@@ -33,14 +33,14 @@ const InvoiceItem = ({ items, item, setItems, onDelete }: InvoiceItemProps) => {
           type="text"
           className="w-full rounded-md border border-gray-300 px-3 py-1 focus:outline-none focus:border-blue-300"
           placeholder="نام محصول"
-          value={item.product}
+          value={item.productName}
           onChange={(event) => {
             const productName = event.target.value;
 
             setItems((currentItems) =>
               currentItems.map((currentItem) =>
                 currentItem.id === item.id
-                  ? { ...currentItem, product: productName }
+                  ? { ...currentItem, productName }
                   : currentItem,
               ),
             );
