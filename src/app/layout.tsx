@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import QueryProvider from "@/providers/QueryProvider";
 import "@fontsource-variable/vazirmatn";
 import "./globals.css";
 
@@ -17,7 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body>{children}</body>
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }

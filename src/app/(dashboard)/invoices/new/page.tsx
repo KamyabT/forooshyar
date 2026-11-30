@@ -13,8 +13,10 @@ import { useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import InvoiceDocument from "@/components/invoice/InvoiceDocument";
 import billNumberGenerator from "../../../../components/invoice/utils/billNumberGenerator";
+import { useMutation } from "@tanstack/react-query";
 
 import { createInvoice, createItems } from "@/services/invoices.service";
+import { ca } from "zod/locales";
 
 const InvoiceGeneratorPage = () => {
   const [items, setItems] = useState<InvoiceItemType[]>([]);
@@ -32,6 +34,56 @@ const InvoiceGeneratorPage = () => {
     invoicePaymentDate: "",
     invoiceStatus: "pending",
   });
+
+  const invoicesMutation = useMutation({
+    mutationFn: async (items) => {
+      const invoiceItems = await createItems(items);
+
+      const itemsId = invoiceItems.data.map((item) => {
+        return item.body.id;
+      });
+
+      const invoiceFinalData = {
+        items: [...itemsId],
+        ...customerInfo,
+        ...invoiceIdentity,
+      };
+
+      const invoice = await createInvoice(invoiceFinalData);
+
+      // return {};
+    },
+    onSuccess: (data) => {
+      console.log("Order:", data);
+      console.log("Shipping:", data);
+    },
+
+    onError: (error) => {
+      console.log("Error:", error);
+    },
+  });
+
+  // const invoiceMutation = useMutation({
+  //   mutationFn: (finalCreationData) => createInvoice(finalCreationData),
+  //   onSuccess: (data) => {
+  //     console.log("Invoice created", data);
+  //   },
+
+  //   onError: (error) => {
+  //     console.log("Error:", error);
+  //   },
+  // });
+
+  // const itemsMutation = useMutation({
+  //   mutationFn: (items) => createItems(items),
+  //   onSuccess: (data) => {
+  //     console.log("Items created", data);
+  //     return data;
+  //   },
+  //   onError: (error) => {
+  //     console.log("Error:", error);
+  //   },
+  // });
 
   function handleClearItems() {
     setItems([
@@ -116,6 +168,24 @@ const InvoiceGeneratorPage = () => {
     }
   }
 
+  async function invoicePdfGenerator() {
+    const finalData = {
+      items: [...items],
+      ...customerInfo,
+      ...invoiceIdentity,
+    };
+
+    const blob = await pdf(<InvoiceDocument data={finalData} />).toBlob();
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "invoice.pdf";
+    a.click();
+
+    URL.revokeObjectURL(url);
+  }
+
   async function handleGenerateInvoice() {
     /***********Not Empty Check**********/
     const itemLengthValidationCheck: string | null = itemLengthValidation();
@@ -142,39 +212,42 @@ const InvoiceGeneratorPage = () => {
     }
     /*********************/
 
-    const response = await createItems(items);
-    const itemsId = response.data.map((item) => {
-      console.log(item.body.id, 4444);
+    // const response = await itemsMutation.mutateAsync(items);
 
-      return item.body.id;
-    });
+    // console.log("Mutation result:", response);
+    // console.log("Response data:", response?.data);
+    // const itemsId = response.data.map((item) => {
+    //   console.log(item.body.id, 4444);
 
-    const finalData = {
-      items: [...items],
-      ...customerInfo,
-      ...invoiceIdentity,
-    };
+    //   return item.body.id;
+    // });
 
-        const finalCreationData = {
-      items: [...itemsId],
-      ...customerInfo,
-      ...invoiceIdentity,
-    };
+    // const finalData = {
+    //   items: [...items],
+    //   ...customerInfo,
+    //   ...invoiceIdentity,
+    // };
 
+    // const finalCreationData = {
+    //   items: [...itemsId],
+    //   ...customerInfo,
+    //   ...invoiceIdentity,
+    // };
 
-    console.log(finalData, 66);
+    // invoicesMutation.mutate(items);
+    submitInvoice()
 
-    const blob = await pdf(<InvoiceDocument data={finalData}/>).toBlob();
-    const url = URL.createObjectURL(blob);
+    // invoiceMutation.mutate(finalCreationData);
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "invoice.pdf";
-    a.click();
+    // handleClearItems()
+  }
 
-    URL.revokeObjectURL(url);
+  async function submitInvoice() {
+    try {
+      invoicesMutation.mutate(items);
 
-    createInvoice(finalCreationData);
+      invoicePdfGenerator();
+    } catch (error) {}
   }
 
   return (
