@@ -1,39 +1,62 @@
 import api from "../lib/axios";
 
-export function getInvoices() {
-  return api.get("/invoices/records?expand=items");
+export async function getInvoices() {
+  try {
+    return await api.get("/invoices/records?expand=items");
+  } catch (error) {
+    console.log("error in getting invoices");
+    throw error
+  }
 }
 
-export function getInvoice(invoiceId) {
-  return api.get(`/invoices/records/${invoiceId}`, {
-    params: {
-      expand: "items",
-    },
-  });
+export async function getInvoice(invoiceId) {
+  try {
+    return await api.get(`/invoices/records/${invoiceId}`, {
+      params: {
+        expand: "items",
+      },
+    });
+  } catch (error) {
+    console.log("error in getting requested invoice");
+    throw error
+
+  }
 }
 
-export function createInvoice(invoice) {
-  return api.post(`/invoices/records`, {
-    ...invoice,
-  });
+export async function createInvoice(invoice) {
+  try {
+    return await api.post(`/invoices/records`, {
+      ...invoice,
+    });
+  } catch (error) {
+    console.log("error in creating invoice");
+    throw error
+
+  }
 }
 
-export function createItems(items) {
-  const requests = items.map((item) => ({
-    method: "POST",
-    url: "/api/collections/invoice_items/records",
-    body: {
-      productName: item.productName,
-      productDescription: item.productDescription,
-      quantity: item.quantity,
-      price: item.price,
-      discount: item.discount
-    },
-  }));
+export async function createItems(items) {
+  try {
+    const requests = items.map((item) => ({
+      method: "POST",
+      url: "/api/collections/invoice_items/records",
+      body: {
+        productName: item.productName,
+        productDescription: item.productDescription,
+        quantity: item.quantity,
+        price: item.price,
+        discount: item.discount,
+      },
+    }));
 
-  console.log(requests , "batch reqs")
+    console.log(requests, "batch reqs");
 
-  return api.post("http://127.0.0.1:8090/api/batch", {
-    requests,
-  });
+    return await api.post("http://127.0.0.1:8090/api/batch", {
+      requests,
+    });
+  } catch (error) {
+    console.log("error in creating invoice items");
+    throw error
+
+  }
 }

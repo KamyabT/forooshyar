@@ -16,7 +16,6 @@ import billNumberGenerator from "../../../../components/invoice/utils/billNumber
 import { useMutation } from "@tanstack/react-query";
 
 import { createInvoice, createItems } from "@/services/invoices.service";
-import { ca } from "zod/locales";
 
 const InvoiceGeneratorPage = () => {
   const [items, setItems] = useState<InvoiceItemType[]>([]);
@@ -51,39 +50,24 @@ const InvoiceGeneratorPage = () => {
 
       const invoice = await createInvoice(invoiceFinalData);
 
-      // return {};
+      console.log(invoice);
+
+      return invoice;
     },
-    onSuccess: (data) => {
-      console.log("Order:", data);
-      console.log("Shipping:", data);
+    onSuccess: (invoice) => {
+      console.log("invoice:", invoice.data);
     },
 
     onError: (error) => {
       console.log("Error:", error);
     },
+    onSettled: (data, error, variables) => {
+      console.log("Mutation Finished");
+      console.log("data:", data);
+      console.log("error:", error);
+      console.log("variables: ", variables);
+    },
   });
-
-  // const invoiceMutation = useMutation({
-  //   mutationFn: (finalCreationData) => createInvoice(finalCreationData),
-  //   onSuccess: (data) => {
-  //     console.log("Invoice created", data);
-  //   },
-
-  //   onError: (error) => {
-  //     console.log("Error:", error);
-  //   },
-  // });
-
-  // const itemsMutation = useMutation({
-  //   mutationFn: (items) => createItems(items),
-  //   onSuccess: (data) => {
-  //     console.log("Items created", data);
-  //     return data;
-  //   },
-  //   onError: (error) => {
-  //     console.log("Error:", error);
-  //   },
-  // });
 
   function handleClearItems() {
     setItems([
@@ -212,30 +196,7 @@ const InvoiceGeneratorPage = () => {
     }
     /*********************/
 
-    // const response = await itemsMutation.mutateAsync(items);
-
-    // console.log("Mutation result:", response);
-    // console.log("Response data:", response?.data);
-    // const itemsId = response.data.map((item) => {
-    //   console.log(item.body.id, 4444);
-
-    //   return item.body.id;
-    // });
-
-    // const finalData = {
-    //   items: [...items],
-    //   ...customerInfo,
-    //   ...invoiceIdentity,
-    // };
-
-    // const finalCreationData = {
-    //   items: [...itemsId],
-    //   ...customerInfo,
-    //   ...invoiceIdentity,
-    // };
-
-    // invoicesMutation.mutate(items);
-    submitInvoice()
+    submitInvoice();
 
     // invoiceMutation.mutate(finalCreationData);
 
@@ -243,10 +204,13 @@ const InvoiceGeneratorPage = () => {
   }
 
   async function submitInvoice() {
+    invoicesMutation.reset();
     try {
-      invoicesMutation.mutate(items);
+      const invoiceCreation = await invoicesMutation.mutateAsync(items);
 
-      invoicePdfGenerator();
+      if (invoiceCreation.status) {
+        await invoicePdfGenerator();
+      }
     } catch (error) {}
   }
 
@@ -272,6 +236,7 @@ const InvoiceGeneratorPage = () => {
         <OperationsBox
           onClearItems={handleClearItems}
           onGenerateInvoice={handleGenerateInvoice}
+          invoicesMutation={invoicesMutation}
         />
         <CalculationBox items={items} />
         <CommentsBox />
