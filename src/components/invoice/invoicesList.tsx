@@ -2,12 +2,29 @@ import InvoicesListItem from "./InvoicesListItem";
 import InvoiceFilters from "../../components/invoice/InvoiceFilters";
 import Link from "next/link";
 import { getInvoices } from "../../services/invoices.service";
+import { useMutation, useMutationState } from "@tanstack/react-query";
 
 
 export default async function InvoicesList() {
   const response = await getInvoices();
   const data = await response.data.items;
 
+  // const mutationsOnGoing = useMutationState({
+  //   filters: {
+  //     mutationKey: ["create-invoice"],
+  //     status: "pending"
+  //   },
+  //   select: (mutation)=> mutation.state.status
+  // })
+
+
+//   const kamyab = useMutationState({
+//   filters: {
+//     mutationKey: ["delete-invoice"],
+//     status: "pending",
+//   },
+//   select: (mutation) => mutation.state.status,
+// });
 
   return (
     <div className="">

@@ -13,7 +13,7 @@ import { useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import InvoiceDocument from "@/components/invoice/InvoiceDocument";
 import billNumberGenerator from "../../../../components/invoice/utils/billNumberGenerator";
-import { useMutation } from "@tanstack/react-query";
+import { useIsMutating, useMutation , useMutationState } from "@tanstack/react-query";
 
 import { createInvoice, createItems } from "@/services/invoices.service";
 
@@ -35,6 +35,7 @@ const InvoiceGeneratorPage = () => {
   });
 
   const invoicesMutation = useMutation({
+    mutationKey: ["create-invoice"],
     mutationFn: async (items) => {
       const invoiceItems = await createItems(items);
 
@@ -68,6 +69,16 @@ const InvoiceGeneratorPage = () => {
       console.log("variables: ", variables);
     },
   });
+
+  const mutationsOnGoing = useMutationState({
+    filters: {
+      mutationKey: ["create-invoice"],
+      status: "pending",
+    },
+    select: (mutation) => mutation.state.status,
+  });
+
+  const ongoingCount = useIsMutating ()
 
   function handleClearItems() {
     setItems([
@@ -220,6 +231,8 @@ const InvoiceGeneratorPage = () => {
         title="فاکتور جدید"
         description="اطلاعات فاکتور را تکمیل کنید و فاکتور خود را صادر نمایید"
       />
+      <p>{mutationsOnGoing.length} فاکتور در حال ثبت شدن با یوز میوتیشن استیت</p>
+      <p>{ongoingCount} فاکتور در حال ثبت شدن با یوز ایز میوتیتینگ</p>
 
       <section className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 my-5">
         <InvoiceDetail

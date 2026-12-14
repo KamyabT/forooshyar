@@ -1,3 +1,5 @@
+"use client";
+
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import InvoiceCard from "../../../../components/invoice/singleInvoice/InvoiceCard";
@@ -6,6 +8,8 @@ import InvoiceDetails from "../../../../components/invoice/singleInvoice/Invoice
 import InvoiceItemsList from "../../../../components/invoice/singleInvoice/InvoiceItemsList";
 import { File, ShoppingCart, Tag, Calculator, Wallet } from "lucide-react";
 import { getInvoice } from "@/services/invoices.service";
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "next/navigation";
 
 const statusDesigns = {
   paid: "bg-green-500 rounded-md py-1",
@@ -21,32 +25,56 @@ const statusLabels = {
   canceled: "لغو شده",
 };
 
-export default async function page({ params }) {
-  const { invoiceId } = await params;
+export default function Page() {
+  const { invoiceId } = useParams();
+  console.log(invoiceId, 44444);
 
-  const response = await getInvoice(invoiceId);
-  const data = await response.data;
-  const items = await data.expand.items;
+  const invoiceQuery = useQuery({
+    queryKey: ["invoice", invoiceId],
+    queryFn: () => {
+      console.log(invoiceId, 8888);
+      return getInvoice(invoiceId);
+    },
+  });
 
+  // const items = data.expand.items
+  
+  // console.log(invoiceQuery.status, 555);
+  // console.log(invoiceQuery.fetchStatus, 222);
+  // console.log(invoiceQuery.isPending, 111);
+  console.log(invoiceQuery.data, 6666);
+  const data = invoiceQuery?.data;
+  console.log(data, 120);
+  
+  // const { invoiceId } = await params;
+  // const response = await getInvoice(invoiceId);
 
-  await new Promise((resolve) => setTimeout(resolve, 1000));
+  // const data = await response.data;
+  // const items = await data.expand.items;
 
-  if (!data) {
-    notFound();
-  }
+  // await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  const billTotalAmount = items.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
-  );
+  // if (!data) {
+  //   notFound();
+  // }
 
-  const billTotalDiscount = items.reduce(
-    (acc, item) => acc + item.price * item.quantity * (item.discount / 100),
-    0,
-  );
+  // const billTotalAmount = items.reduce(
+  //   (acc, item) => acc + item.price * item.quantity,
+  //   0,
+  // );
+
+  const billTotalAmount = 0;
+
+  // const billTotalDiscount = items.reduce(
+  //   (acc, item) => acc + item.price * item.quantity * (item.discount / 100),
+  //   0,
+  // );
+
+  const billTotalDiscount = 0;
 
   const netPaid = billTotalAmount - billTotalDiscount;
 
+  // return <div>Hello </div>;
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex justify-between items-center">
