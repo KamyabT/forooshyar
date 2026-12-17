@@ -71,9 +71,9 @@ export default async function InvoicesList() {
       </div>
       {data.map((invoice, index) => {
         return (
-          <Link key={invoice.id} href={`invoices/${invoice.id}`}>
+          <div key={invoice.id} >
             <InvoicesListItem invoice={invoice} index={index}/>
-          </Link>
+          </div>
         );
       })}
     </div>

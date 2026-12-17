@@ -5,7 +5,7 @@ export async function getInvoices() {
     return await api.get("/invoices/records?expand=items");
   } catch (error) {
     console.log("error in getting invoices");
-    throw error
+    throw error;
   }
 }
 
@@ -18,8 +18,7 @@ export async function getInvoice(invoiceId) {
     });
   } catch (error) {
     console.log("error in getting requested invoice");
-    throw error
-
+    throw error;
   }
 }
 
@@ -30,8 +29,16 @@ export async function createInvoice(invoice) {
     });
   } catch (error) {
     console.log("error in creating invoice");
-    throw error
+    throw error;
+  }
+}
 
+export async function deleteInvoice(invoiceId) {
+  try {
+    return await api.delete(`/invoices/records/${invoiceId}`);
+  } catch (error) {
+    console.log("error in deleting invoice");
+    throw error;
   }
 }
 
@@ -56,7 +63,6 @@ export async function createItems(items) {
     });
   } catch (error) {
     console.log("error in creating invoice items");
-    throw error
-
+    throw error;
   }
 }

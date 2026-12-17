@@ -1,5 +1,9 @@
+"use client";
+
+import Link from "next/link";
 import { format } from "date-fns-jalali";
-import { Download } from "lucide-react";
+import { Download, Trash } from "lucide-react";
+import {deleteInvoice} from "@/services/invoices.service";
 
 type Invoice = {
   id: number;
@@ -49,14 +53,25 @@ export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
 
   const status = statusLabels[invoice.invoiceStatus];
 
+  async function handleDeleteInvoice() {
+    console.log("delete invoice with id: ", invoice.id);
+    await deleteInvoice(invoice.id);
+  }
+
   return (
     <div className="grid grid-cols-[25px_repeat(7,minmax(0,1fr))] items-center gap-2 px-2 bg-background border-b-1 border-b-gray-200 py-1 hover:bg-primary-hover">
-      <div className="text-center text-[16px] py-1 font-normal">
+      <Link
+        href={`invoices/${invoice.id}`}
+        className="text-center text-[16px] py-1 font-normal"
+      >
         {(index + 1).toLocaleString("fa-IR")}
-      </div>
-      <div className="text-center text-[16px] py-1 font-normal">
+      </Link>
+      <Link
+        href={`invoices/${invoice.id}`}
+        className="text-center text-[16px] py-1 font-normal"
+      >
         {invoice.invoiceNumber}
-      </div>
+      </Link>
       <div className="text-center text-[16px] py-1 font-normal">
         {format(invoice.invoiceCreationDate, "yyyy/MM/dd")}
       </div>
@@ -76,8 +91,11 @@ export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
           {status}
         </span>
       </div>
-      <div className="text-center text-[16px] py-1 font-normal justify-self-center">
+      <div className="flex text-center text-[16px] py-1 font-normal justify-self-center gap-x-3">
         <Download />
+        <span className="cursor-pointer">
+          <Trash onClick={handleDeleteInvoice} />
+        </span>
       </div>
     </div>
   );
