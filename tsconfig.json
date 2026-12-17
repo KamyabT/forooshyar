@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "src/app/(dashboard)/invoices/[invoiceId]/loading.tsx"  ],
+, "src/app/(dashboard)/invoices/[invoiceId]/loa4ding.tsx"  ],
   "exclude": ["node_modules"]
 }

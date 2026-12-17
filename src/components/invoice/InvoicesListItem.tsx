@@ -31,7 +31,7 @@ const statusLabels = {
 };
 
 export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
-  console.log(invoice, 55555);
+  // console.log(invoice, 55555);
 
   const items = invoice.expand.items;
 

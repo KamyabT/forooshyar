@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -31,6 +30,7 @@ export default function Page() {
   const invoiceQuery = useQuery({
     queryKey: ["invoice", invoiceId],
     queryFn: () => getInvoice(invoiceId),
+    staleTime: 180 * 1000,
   });
 
   if (invoiceQuery.isPending) {
@@ -51,8 +51,7 @@ export default function Page() {
   );
 
   const billTotalDiscount = items.reduce(
-    (acc, item) =>
-      acc + item.price * item.quantity * (item.discount / 100),
+    (acc, item) => acc + item.price * item.quantity * (item.discount / 100),
     0,
   );
 
@@ -85,29 +84,13 @@ export default function Page() {
       </div>
 
       <div className="grid grid-cols-[repeat(4,minmax(0,1fr))] gap-4">
-        <InvoiceCard
-          title="جمع کل"
-          Icon={ShoppingCart}
-          numberData={billTotalAmount}
-        />
+        <InvoiceCard title="جمع کل" Icon={ShoppingCart} numberData={billTotalAmount} />
 
-        <InvoiceCard
-          title="تخفیف"
-          Icon={Tag}
-          numberData={billTotalDiscount}
-        />
+        <InvoiceCard title="تخفیف" Icon={Tag} numberData={billTotalDiscount} />
 
-        <InvoiceCard
-          title="مالیات (%)"
-          Icon={Calculator}
-          numberData="0"
-        />
+        <InvoiceCard title="مالیات (%)" Icon={Calculator} numberData="0" />
 
-        <InvoiceCard
-          title="مبلغ پرداخت شده"
-          Icon={Wallet}
-          numberData={netPaid}
-        />
+        <InvoiceCard title="مبلغ پرداخت شده" Icon={Wallet} numberData={netPaid} />
       </div>
 
       <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4">
