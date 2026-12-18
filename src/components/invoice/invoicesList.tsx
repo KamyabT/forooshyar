@@ -4,10 +4,13 @@ import Link from "next/link";
 import { getInvoices } from "../../services/invoices.service";
 import { useMutation, useMutationState } from "@tanstack/react-query";
 
-
 export default async function InvoicesList() {
   const response = await getInvoices();
   const data = await response.data.items;
+
+
+  // console.log(response.data.items[0].items, "invoices");
+
 
   // const mutationsOnGoing = useMutationState({
   //   filters: {
@@ -17,14 +20,13 @@ export default async function InvoicesList() {
   //   select: (mutation)=> mutation.state.status
   // })
 
-
-//   const kamyab = useMutationState({
-//   filters: {
-//     mutationKey: ["delete-invoice"],
-//     status: "pending",
-//   },
-//   select: (mutation) => mutation.state.status,
-// });
+  //   const kamyab = useMutationState({
+  //   filters: {
+  //     mutationKey: ["delete-invoice"],
+  //     status: "pending",
+  //   },
+  //   select: (mutation) => mutation.state.status,
+  // });
 
   return (
     <div className="">
@@ -71,8 +73,8 @@ export default async function InvoicesList() {
       </div>
       {data.map((invoice, index) => {
         return (
-          <div key={invoice.id} >
-            <InvoicesListItem invoice={invoice} index={index}/>
+          <div key={invoice.id}>
+            <InvoicesListItem invoice={invoice} index={index} />
           </div>
         );
       })}

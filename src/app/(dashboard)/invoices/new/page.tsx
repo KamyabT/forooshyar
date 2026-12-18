@@ -33,7 +33,7 @@ const InvoiceGeneratorPage = () => {
     invoicePaymentDate: "",
     invoiceStatus: "pending",
   });
-
+ 
   const invoicesMutation = useMutation({
     mutationKey: ["create-invoice"],
     mutationFn: async (items) => {
