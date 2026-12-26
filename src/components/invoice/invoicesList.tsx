@@ -9,24 +9,6 @@ export default async function InvoicesList() {
   const data = await response.data.items;
 
 
-  // console.log(response.data.items[0].items, "invoices");
-
-
-  // const mutationsOnGoing = useMutationState({
-  //   filters: {
-  //     mutationKey: ["create-invoice"],
-  //     status: "pending"
-  //   },
-  //   select: (mutation)=> mutation.state.status
-  // })
-
-  //   const kamyab = useMutationState({
-  //   filters: {
-  //     mutationKey: ["delete-invoice"],
-  //     status: "pending",
-  //   },
-  //   select: (mutation) => mutation.state.status,
-  // });
 
   return (
     <div className="">

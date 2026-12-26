@@ -33,11 +33,27 @@ export async function createInvoice(invoice) {
   }
 }
 
-export async function deleteInvoice(invoiceId) {
+export async function deleteInvoice(invoiceId, items) {
   try {
-    return await api.delete(`/invoices/records/${invoiceId}`);
+    const requests = [
+      {
+        method: "DELETE",
+        url: `/api/collections/invoices/records/${invoiceId}`,
+      },
+    ];
+
+    items.forEach((item) => {
+      requests.push({
+        method: "DELETE",
+        url: `/api/collections/invoice_items/records/${item.id}`,
+      });
+    });
+
+    return await api.post("http://127.0.0.1:8090/api/batch", {
+      requests,
+    });
   } catch (error) {
-    console.log("error in deleting invoice");
+    console.log("BATCH ERROR DETAILS:", JSON.stringify(error.response?.data, null, 2));
     throw error;
   }
 }

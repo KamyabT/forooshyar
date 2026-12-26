@@ -13,7 +13,7 @@ import { useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import InvoiceDocument from "@/components/invoice/InvoiceDocument";
 import billNumberGenerator from "../../../../components/invoice/utils/billNumberGenerator";
-import { useIsMutating, useMutation , useMutationState } from "@tanstack/react-query";
+import { useIsMutating, useMutation, useMutationState } from "@tanstack/react-query";
 
 import { createInvoice, createItems } from "@/services/invoices.service";
 
@@ -33,7 +33,7 @@ const InvoiceGeneratorPage = () => {
     invoicePaymentDate: "",
     invoiceStatus: "pending",
   });
- 
+
   const invoicesMutation = useMutation({
     mutationKey: ["create-invoice"],
     mutationFn: async (items) => {
@@ -78,9 +78,10 @@ const InvoiceGeneratorPage = () => {
     select: (mutation) => mutation.state.status,
   });
 
-  const ongoingCount = useIsMutating ()
+  const ongoingCount = useIsMutating();
 
   function handleClearItems() {
+    invoicesMutation.reset();
     setItems([
       {
         id: crypto.randomUUID(),
@@ -208,10 +209,6 @@ const InvoiceGeneratorPage = () => {
     /*********************/
 
     submitInvoice();
-
-    // invoiceMutation.mutate(finalCreationData);
-
-    // handleClearItems()
   }
 
   async function submitInvoice() {

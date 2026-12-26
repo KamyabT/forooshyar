@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { format } from "date-fns-jalali";
 import { Download, Trash } from "lucide-react";
-import {deleteInvoice} from "@/services/invoices.service";
-import { useIsMutating, useMutation , useMutationState } from "@tanstack/react-query";
-
+import { deleteInvoice } from "@/services/invoices.service";
+import { useIsMutating, useMutation, useMutationState } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 type Invoice = {
   id: number;
@@ -37,9 +37,12 @@ const statusLabels = {
 };
 
 export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
+  const router = useRouter();
   console.log(invoice, 55555);
 
   const items = invoice.expand.items;
+
+  console.log(items, 7777);
 
   const billTotalAmount = items?.reduce(
     (acc, item) => acc + item.price * item.quantity,
@@ -55,18 +58,15 @@ export default function InvoicesListItem({ invoice, index }: InvoiceProps) {
 
   const status = statusLabels[invoice.invoiceStatus];
 
-  // async function handleDeleteInvoice() {
-  //   console.log("delete invoice with id: ", invoice.id);
-  //   await deleteInvoice(invoice.id);
-  // }
-
-
   const deleteInvoiceMutation = useMutation({
     mutationKey: ["delete-invoice"],
-    mutationFn: async() => {
-      await deleteInvoice(invoice.id);
-    }
-  })
+    mutationFn: async () => {
+      await deleteInvoice(invoice.id , invoice.expand.items);
+    },
+    onSuccess: () => {
+      router.refresh();
+    },
+  });
 
   return (
     <div className="grid grid-cols-[25px_repeat(7,minmax(0,1fr))] items-center gap-2 px-2 bg-background border-b-1 border-b-gray-200 py-1 hover:bg-primary-hover">
