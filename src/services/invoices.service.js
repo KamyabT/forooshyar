@@ -1,8 +1,25 @@
 import api from "../lib/axios";
 
-export async function getInvoices() {
+export async function getInvoices(searchParams = {}) {
   try {
-    return await api.get("/invoices/records?expand=items");
+    const filters = [];
+
+    if (searchParams.invoiceStatus) {
+      filters.push(`invoiceStatus = "${searchParams.invoiceStatus}"`);
+    }
+
+    if (searchParams.search) {
+      filters.push(`customerName ~ "${searchParams.search}"`);
+    }
+
+    return await api.get("/invoices/records", {
+      params: {
+        expand: "items",
+        ...(filters.length && {
+          filter: filters.join(" && "),
+        }),
+      },
+    });
   } catch (error) {
     console.log("error in getting invoices");
     throw error;

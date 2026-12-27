@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: "Invoices",
 };
 
-export default function InvoicesPage() {
-
+export default async function InvoicesPage({ searchParams }) {
+  const params = await searchParams;
   return (
     <>
-      <InvoicesList />
+      <InvoicesList searchParams={params}/>
     </>
   );
 }

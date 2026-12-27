@@ -4,11 +4,10 @@ import Link from "next/link";
 import { getInvoices } from "../../services/invoices.service";
 import { useMutation, useMutationState } from "@tanstack/react-query";
 
-export default async function InvoicesList() {
-  const response = await getInvoices();
+export default async function InvoicesList({ searchParams }) {
+  console.log(searchParams, 6666);
+  const response = await getInvoices(searchParams);
   const data = await response.data.items;
-
-
 
   return (
     <div className="">
